@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amina & Tariq — Engagement Invitation</title>
+  <style>
+    :root {
+      --bg: #f8f5ee;
+      --card: #ffffff;
+      --emerald: #134e4a;
+      --gold: #b58938;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+    .invite {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+    }
+    .bismillah {
+      font-size: 1.5rem;
+      color: var(--emerald);
+      margin-bottom: 12px;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 2.3rem;
+      margin: 0 0 12px;
+      color: var(--emerald);
+      font-weight: normal;
+    }
+    .details {
+      margin: 24px auto;
+      padding: 20px;
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+      max-width: 500px;
+      line-height: 1.7;
+    }
+    .rsvp-box {
+      margin-top: 24px;
+      text-align: left;
+      max-width: 440px;
+      margin-inline: auto;
+    }
+    label { display: block; font-size: 0.9rem; margin-top: 12px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-family: inherit;
+    }
+    button {
+      background: var(--emerald);
+      color: #fff;
+      border: none;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+    .status { margin-top: 10px; color: var(--emerald); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <main class="invite">
+    <div class="bismillah">Bismillah-ir-Rahman-ir-Rahim</div>
+    <div class="eyebrow">Engagement &amp; Ring Ceremony</div>
+    <h1>Amina &amp; Tariq</h1>
+    <p class="muted">Together with their families, joyfully invite you to share in their blessings.</p>
+
+    <div class="details">
+      <strong>Saturday, February 14, 2027</strong> · 6:30 PM onwards<br />
+      <strong>Al Noor Banquet Hall</strong>, Anna Salai, Chennai<br />
+      <a href="https://google.com" target="_blank" rel="noopener">Open Map</a>
+    </div>
+
+    <form class="rsvp-box" id="rsvpForm">
+      <label for="name">Guest Name</label>
+      <input id="name" name="name" required placeholder="Your full name" />
+
+      <label for="guests">Number of Guests</label>
+      <select id="guests" name="guests">
+        <option value="1">1 Guest</option>
+        <option value="2" selected>2 Guests</option>
+        <option value="3">3 Guests</option>
+        <option value="4">4 Guests</option>
+      </select>
+
+      <button type="submit">Confirm RSVP</button>
+      <div class="status" id="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("rsvpForm");
+    const statusEl = document.getElementById("status");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const guests = form.guests.value;
+      statusEl.textContent = `JazakAllah Khair, ${name}. RSVP noted for ${guests}.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>

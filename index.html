@@ -1,29 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shafeeq & Shafa | Wedding Invitation</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shafeeq &amp; Shafa | Wedding Invitation</title>
+<meta name="description" content="Wedding invitation of Shafeeq &amp; Shafa, 1 January 2027, after Asr.">
+<meta property="og:title" content="Shafeeq &amp; Shafa | Wedding Invitation">
+<meta property="og:description" content="1 January 2027, after Asr. We warmly invite you and your family.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#0f3d32; --deep:#08241e; --gold:#c9a45c; --cream:#fbf6ea; --ink:#2c3a33; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh; font-family:'Cormorant Garamond', Georgia, serif; color:var(--ink);
+    background:radial-gradient(circle at top, #1b5a4a, var(--deep) 70%) fixed;
+    text-align:center; overflow-x:hidden; font-variant-numeric:lining-nums;
+  }
+  .arabic { font-family:'Amiri', serif; direction:rtl; line-height:2; }
+
+  /* Opening cover */
+  #cover {
+    position:fixed; inset:0; z-index:10; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:22px; padding:24px;
+    background:radial-gradient(circle, #1b5a4a, var(--deep)); color:var(--cream);
+    transition:opacity .9s, visibility .9s;
+  }
+  #cover.hide { opacity:0; visibility:hidden; }
+  #cover h2 { font-family:'Great Vibes', cursive; font-weight:400; font-size:clamp(2.8rem,11vw,4.5rem); color:var(--gold); }
+  button, .btn {
+    font-family:inherit; font-size:1.1rem; letter-spacing:2px; cursor:pointer;
+    padding:12px 32px; border-radius:40px; border:1px solid var(--gold);
+    background:var(--gold); color:var(--deep); text-decoration:none; display:inline-block;
+  }
+
+  /* Card */
+  main {
+    position:relative; z-index:1; max-width:560px; margin:40px auto; padding:64px 32px 48px;
+    background:var(--cream); border-radius:280px 280px 18px 18px;
+    box-shadow:0 30px 70px rgba(0,0,0,.45);
+  }
+  main::before {
+    content:""; position:absolute; inset:12px; border:1.5px solid var(--gold);
+    border-radius:270px 270px 12px 12px; pointer-events:none;
+  }
+  .bismillah { font-size:clamp(1.4rem,5.5vw,1.9rem); color:var(--green); }
+  .label { text-transform:uppercase; letter-spacing:5px; font-size:.9rem; color:#8a6d2f; margin-top:18px; }
+  .names { font-family:'Great Vibes', cursive; font-weight:400; color:var(--green); font-size:clamp(3.4rem,14vw,5rem); line-height:1.25; margin:18px 0; }
+  .names span { display:block; }
+  .names .amp { font-size:.55em; color:var(--gold); }
+  .text { font-size:1.25rem; line-height:1.6; max-width:390px; margin:0 auto; }
+  .text em { display:block; margin-bottom:8px; }
+  .divider { display:flex; align-items:center; justify-content:center; gap:12px; color:var(--gold); margin:28px 0; }
+  .divider::before, .divider::after { content:""; width:80px; height:1px; background:var(--gold); }
+  .date { display:flex; justify-content:center; align-items:center; gap:18px; color:var(--green); }
+  .date div { font-size:1.15rem; letter-spacing:3px; text-transform:uppercase; }
+  .date strong { font-size:3.8rem; line-height:1; padding:0 18px; border-inline:1px solid var(--gold); }
+  .time { font-size:1.3rem; margin-top:12px; font-style:italic; }
+  .countdown { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:380px; margin:28px auto; }
+  .countdown div { background:var(--green); color:var(--cream); border-radius:12px; padding:12px 0; }
+  .countdown b { display:block; font-size:1.8rem; color:var(--gold); }
+  .countdown small { font-size:.75rem; letter-spacing:1px; text-transform:uppercase; }
+  .dua { font-size:1.45rem; color:var(--green); margin-top:8px; }
+  .meaning { font-style:italic; font-size:1.05rem; max-width:380px; margin:6px auto 28px; }
+
+  /* Gentle entrance and falling petals */
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity .9s, transform .9s; }
+  .reveal.show { opacity:1; transform:none; }
+  .petal { position:fixed; top:-20px; width:10px; height:14px; background:var(--gold); border-radius:100% 0 100% 0; opacity:.6; pointer-events:none; animation:fall linear infinite; }
+  @keyframes fall { to { transform:translate(60px,110vh) rotate(540deg); } }
+
+  @media (max-width:600px) { main { margin:16px 12px; padding-inline:22px; } }
+  @media (prefers-reduced-motion:reduce) { .petal { display:none; } * { transition:none !important; } }
+</style>
 </head>
 <body>
-    <h1>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h1>
 
-    <h2>Wedding Invitation</h2>
+<div id="cover">
+  <p class="arabic bismillah" style="color:var(--cream)">السَّلَامُ عَلَيْكُمْ</p>
+  <h2>Shafeeq &amp; Shafa</h2>
+  <p>You are invited to our wedding</p>
+  <button id="open">OPEN INVITATION</button>
+</div>
 
-    <h1>Shafeeq & Shafa</h1>
+<main>
+  <p class="arabic bismillah reveal">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+  <p class="label reveal">Wedding Invitation</p>
+  <h1 class="names reveal"><span>Shafeeq</span><span class="amp">&amp;</span><span>Shafa</span></h1>
+  <p class="text reveal"><em>In the name of Allah, the Most Merciful</em>
+    We warmly invite you and your family to celebrate our special occasion.</p>
 
-    <p>In the name of Allah, the Most Merciful</p>
+  <div class="divider reveal">✦</div>
 
-    <p>We warmly invite you and your family to celebrate
-    our special occasion.</p>
+  <div class="date reveal"><div>Friday</div><strong>1</strong><div>Jan<br>2027</div></div>
+  <p class="time reveal">After Asr</p>
 
-    <h3>1 January 2027</h3>
+  <div class="countdown reveal" id="countdown">
+    <div><b id="d">0</b><small>Days</small></div>
+    <div><b id="h">0</b><small>Hours</small></div>
+    <div><b id="m">0</b><small>Mins</small></div>
+    <div><b id="s">0</b><small>Secs</small></div>
+  </div>
 
-    <p>After Asr</p>
+  <div class="divider reveal">✦</div>
 
-    <p>
-    بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا
-    وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-    </p>
+  <p class="arabic dua reveal">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+  <p class="meaning reveal">May Allah bless you both, shower His blessings upon you, and unite you in goodness.</p>
+
+  <a class="btn reveal" id="calendar" target="_blank" rel="noopener"
+     href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding%3A+Shafeeq+%26+Shafa&dates=20270101/20270102&details=After+Asr">ADD TO CALENDAR</a>
+</main>
+
+<script>
+  // Open the cover, then reveal the card line by line
+  document.getElementById('open').onclick = () => {
+    document.getElementById('cover').classList.add('hide');
+    document.querySelectorAll('.reveal').forEach((el, i) =>
+      setTimeout(() => el.classList.add('show'), 300 + i * 150));
+  };
+
+  // Countdown. Change the time (16:30) or the offset (+05:30 = India) if needed
+  const wedding = new Date('2027-01-01T16:30:00+05:30');
+  function tick() {
+    const t = wedding - new Date();
+    if (t <= 0) {
+      document.getElementById('countdown').style.display = 'none';
+      return;
+    }
+    d.textContent = Math.floor(t / 864e5);
+    h.textContent = Math.floor(t / 36e5) % 24;
+    m.textContent = Math.floor(t / 6e4) % 60;
+    s.textContent = Math.floor(t / 1e3) % 60;
+  }
+  const [d, h, m, s] = ['d','h','m','s'].map(id => document.getElementById(id));
+  tick();
+  setInterval(tick, 1000);
+
+  // Falling petals
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('i');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = 7 + Math.random() * 8 + 's';
+    p.style.animationDelay = -Math.random() * 15 + 's';
+    document.body.appendChild(p);
+  }
+</script>
 </body>
 </html>
